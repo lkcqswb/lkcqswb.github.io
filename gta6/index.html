@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么玩家会在 GTA VI 里绕路？</title>
+<style>
+  :root{ --bg:#0b0d10; --fg:#e8e6e1; --dim:#8b8f96; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{position:absolute;display:none;max-width:96vw;max-height:94vh;
+    box-shadow:0 30px 90px rgba(0,0,0,.6);border-radius:6px;background:#000}
+  .slide.on{display:block}
+  .slide img{display:block;width:100%;height:auto;border-radius:6px}
+  #bar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;
+    gap:14px;padding:0 16px;font-size:13px;color:var(--dim);background:linear-gradient(transparent,rgba(0,0,0,.75))}
+  #t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #track{position:fixed;left:0;bottom:0;height:2px;background:#c8a15a;transition:width .25s}
+  button{background:#1b1f25;border:1px solid #2b3038;color:var(--fg);border-radius:6px;
+    padding:4px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:#c8a15a}
+  #outline{position:fixed;inset:0;background:rgba(6,7,9,.96);display:none;overflow:auto;padding:40px}
+  #outline.on{display:block}
+  #outline h2{font-weight:500;font-size:16px;color:var(--dim);margin:0 0 18px}
+  #outline a{display:block;color:var(--fg);text-decoration:none;padding:7px 0;border-bottom:1px solid #1d2127;font-size:14px}
+  #outline a:hover{color:#c8a15a}
+  @media (max-width:600px){ #t{display:none} }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar">
+  <button id="prev">‹</button>
+  <button id="next">›</button>
+  <span id="count"></span>
+  <span id="t"></span>
+  <button id="toc">目录</button>
+  <button id="fs">全屏</button>
+</div>
+<div id="track"></div>
+<div id="outline"><h2>目录</h2><div id="olist"></div></div>
+<script>
+const TITLES=["为什么玩家会在 GTA VI 里绕路？","开放世界有个难题","两种引导：地图上的，和画面里的","把引导做进世界里","从远到近，再到下一次","远处：地标","中距离：对比","近处：细节","近处：留一个问题","之后：时间","所以，为什么会绕路？"];
+const N=TITLES.length, stage=document.getElementById('stage');
+let cur=0;
+for(let i=1;i<=N;i++){
+  const d=document.createElement('div');
+  d.className='slide'; d.innerHTML=`<img src="slides/slide-${String(i).padStart(2,'0')}.jpg" alt="${TITLES[i-1]}">`;
+  stage.appendChild(d);
+}
+const slides=[...document.querySelectorAll('.slide')];
+function show(i){
+  cur=(i+N)%N;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+N;
+  document.getElementById('t').textContent=TITLES[cur];
+  document.getElementById('track').style.width=((cur+1)/N*100)+'%';
+  history.replaceState(null,'','#'+(cur+1));
+}
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+const outline=document.getElementById('outline');
+TITLES.forEach((t,i)=>{const a=document.createElement('a');a.textContent=(i+1)+'. '+t;a.onclick=()=>{show(i);outline.classList.remove('on')};document.getElementById('olist').appendChild(a)});
+document.getElementById('toc').onclick=()=>outline.classList.toggle('on');
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)) show(cur+1);
+  if(['ArrowLeft','PageUp'].includes(e.key)) show(cur-1);
+  if(e.key==='Home') show(0);
+  if(e.key==='End') show(N-1);
+  if(e.key==='Escape') outline.classList.remove('on');
+});
+let x0=null;
+addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;
+  if(Math.abs(d)>50) show(cur+(d<0?1:-1)); x0=null},{passive:true});
+const h=parseInt(location.hash.slice(1),10);
+show(isNaN(h)?0:h-1);
+</script>
+</body>
+</html>
