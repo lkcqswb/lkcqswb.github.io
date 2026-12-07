@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>为什么玩家会在 GTA VI 里绕路？</title>
+<title>为什么玩家会在 GTA VI 里绕路？ v10</title>
 <style>
   :root{ --bg:#0b0d10; --fg:#e8e6e1; --dim:#8b8f96; }
   *{box-sizing:border-box}
@@ -42,12 +42,12 @@
 <div id="track"></div>
 <div id="outline"><h2>目录</h2><div id="olist"></div></div>
 <script>
-const TITLES=["为什么玩家会在 GTA VI 里绕路？","开放世界有个难题","两种引导：地图上的，和画面里的","把引导做进世界里","从远到近，再到下一次","远处：地标","中距离：对比","近处：细节","近处：留一个问题","之后：时间","所以，为什么会绕路？"];
+const TITLES=["为什么玩家会在 GTA VI 里绕路？", "开放世界有个难题", "Rockstar 自己都说主线外面东西更多", "两种引导：地图上的，和画面里的", "把引导做进世界里", "绕路的两个原因：画面和时间", "第一部分 · 画面", "远处：地标", "中距离：颜色", "中距离：亮度", "近处：墙上的画", "近处：这儿住着什么人", "近处：留一个问题", "第二部分 · 时间", "藏起来的东西有好几种", "有些东西只在晚上才有", "有些地方得隔几天再去", "所以，为什么会绕路？"];
 const N=TITLES.length, stage=document.getElementById('stage');
 let cur=0;
 for(let i=1;i<=N;i++){
   const d=document.createElement('div');
-  d.className='slide'; d.innerHTML=`<img src="slides/slide-${String(i).padStart(2,'0')}.jpg" alt="${TITLES[i-1]}">`;
+  d.className='slide'; d.innerHTML=`<img src="slides/s-${String(i).padStart(2,'0')}.jpg" alt="${TITLES[i-1]}">`;
   stage.appendChild(d);
 }
 const slides=[...document.querySelectorAll('.slide')];
